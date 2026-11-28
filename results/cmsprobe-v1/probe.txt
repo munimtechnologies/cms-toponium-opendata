@@ -1,0 +1,40 @@
+CMSPROBE_VERSION 0.1.0 python 3.12.15
+CMSPROBE_VERSIONS {"uproot": "5.7.8", "awkward": "2.15.1", "numpy": "2.5.5"}
+CMSPROBE_RECORD data_muoneg_2016G {"recid": "30528", "title": "/MuonEG/Run2016G-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD", "number_events": 33854612, "number_files": 29, "size": 35596555653, "doi": "10.7483/OPENDATA.CMS.LHU6.56MQ", "n_uris_found": 29}
+CMSPROBE_RECORD data_muoneg_2016H {"recid": "30561", "title": "/MuonEG/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD", "number_events": 29236516, "number_files": 19, "size": 32122335193, "doi": "10.7483/OPENDATA.CMS.9VSG.QAKY", "n_uris_found": 19}
+CMSPROBE_RECORD mc_ttbar_2l2nu_ul16 {"recid": "67801", "title": "/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM", "number_events": 43546000, "number_files": 49, "size": 91175567890, "doi": "10.7483/OPENDATA.CMS.4RTG.JPI2", "n_uris_found": 49}
+CMSPROBE_SEARCH tW_top total=0
+CMSPROBE_SEARCH tW_antitop total=0
+CMSPROBE_SEARCH DY_M50 total=2
+CMSPROBE_HIT DY_M50 35669 /DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM events=71839442 files=41 size=91180280562
+CMSPROBE_HIT DY_M50 35668 /DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM events=73859224 files=822 size=2796789870329
+CMSPROBE_SEARCH DY_M10to50 total=2
+CMSPROBE_HIT DY_M10to50 35633 /DYJetsToLL_M-10to50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM events=22388550 files=34 size=17982656451
+CMSPROBE_HIT DY_M10to50 35632 /DYJetsToLL_M-10to50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM events=23706672 files=217 size=736723462782
+CMSPROBE_SEARCH WW_2l2nu total=2
+CMSPROBE_HIT WW_2l2nu 72676 /WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM events=2900000 files=7 size=4297086161
+CMSPROBE_HIT WW_2l2nu 72675 /WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM events=2900000 files=50 size=109184869204
+CMSPROBE_SEARCH ttbar_hdamp_up total=2
+CMSPROBE_HIT ttbar_hdamp_up 67777 /TTTo2L2Nu_hdampUP_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM events=18790000 files=24 size=39500316199
+CMSPROBE_HIT ttbar_hdamp_up 67776 /TTTo2L2Nu_hdampUP_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM events=18874000 files=443 size=936900064852
+CMSPROBE_SEARCH ttbar_mtop1715 total=2
+CMSPROBE_HIT ttbar_mtop1715 67793 /TTTo2L2Nu_mtop171p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM events=16976000 files=72 size=35640384011
+CMSPROBE_HIT ttbar_mtop1715 67792 /TTTo2L2Nu_mtop171p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM events=17209000 files=423 size=851000601618
+CMSPROBE_SEARCH ttbar_mtop1735 total=2
+CMSPROBE_HIT ttbar_mtop1735 67795 /TTTo2L2Nu_mtop173p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM events=18601000 files=16 size=38999962479
+CMSPROBE_HIT ttbar_mtop1735 67794 /TTTo2L2Nu_mtop173p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM events=18685000 files=429 size=926442753489
+CMSPROBE_SEARCH eta_t_or_A365 total=0
+CMSPROBE_SEARCH validated_runs_2016 total=0
+CMSPROBE_SEARCH luminosity_2016 total=10
+CMSPROBE_HIT luminosity_2016 1055 CMS luminosity information, for 2015 CMS open data events=None files=6 size=3024814
+CMSPROBE_HIT luminosity_2016 1059 CMS luminosity information for 13TeV proton-proton collision data taken in 2016 events=None files=6 size=21285548
+CMSPROBE_HIT luminosity_2016 None CMS Guide to research use of CMS Open Data events=None files=None size=None
+CMSPROBE_HIT luminosity_2016 None CMS Pile-up simulation events=None files=None size=None
+CMSPROBE_HIT luminosity_2016 None Guide to the CMS Trigger System events=None files=None size=None
+CMSPROBE_HIT luminosity_2016 14220 CMS list of validated runs Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt events=None files=None size=None
+CMSPROBE_HIT luminosity_2016 14221 CMS list of validated runs Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON_MuonPhys.txt events=None files=None size=None
+CMSPROBE_HIT luminosity_2016 None CMS releases open data for Machine Learning events=None files=None size=None
+CMSPROBE_FILE OK https://opendata.cern.ch/eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/120000/2ADBED61-A06A-D64B-BE90-E9B267D15700.root entries=2238235 branches=1380 missing=0 read=100000 in 28.2s (3550/s) bytes=12931229 frac_e15mu15=0.23007
+CMSPROBE_FILE OK https://opendata.cern.ch/eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/089E6E3A-DFD1-7148-BD6F-F611D22A1B62.root entries=136000 branches=1504 missing=0 read=100000 in 95.9s (1043/s) bytes=67150556 frac_e15mu15=0.31045
+CMSPROBE_ESTIMATE {"data_muoneg_2016G": {"est_gb_transferred": 4.4, "hours_1_worker": 2.65, "hours_2_workers": 1.32, "total_entries": 33854612}, "data_muoneg_2016H": {"est_gb_transferred": 3.8, "hours_1_worker": 2.29, "hours_2_workers": 1.14, "total_entries": 29236516}, "mc_ttbar_2l2nu_ul16": {"est_gb_transferred": 29.2, "hours_1_worker": 11.6, "hours_2_workers": 5.8, "total_entries": 43546000}}
+CMSPROBE_DONE READABLE

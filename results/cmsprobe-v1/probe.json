@@ -1,0 +1,317 @@
+{
+ "estimate": {
+  "data_muoneg_2016G": {
+   "est_gb_transferred": 4.4,
+   "hours_1_worker": 2.65,
+   "hours_2_workers": 1.32,
+   "total_entries": 33854612
+  },
+  "data_muoneg_2016H": {
+   "est_gb_transferred": 3.8,
+   "hours_1_worker": 2.29,
+   "hours_2_workers": 1.14,
+   "total_entries": 29236516
+  },
+  "mc_ttbar_2l2nu_ul16": {
+   "est_gb_transferred": 29.2,
+   "hours_1_worker": 11.6,
+   "hours_2_workers": 5.8,
+   "total_entries": 43546000
+  }
+ },
+ "files": {
+  "data_muoneg_2016G": {
+   "bytes_read": 12931229,
+   "entries_per_s": 3549.8,
+   "entries_read": 100000,
+   "errors": [],
+   "frac_e15_mu15": 0.23007,
+   "missing": [],
+   "n_branches": 1380,
+   "n_entries": 2238235,
+   "opened_with": {
+    "handler": "HTTPSource",
+    "open_s": 5.04,
+    "url": "https://opendata.cern.ch/eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/120000/2ADBED61-A06A-D64B-BE90-E9B267D15700.root"
+   },
+   "read_s": 28.17,
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/120000/2ADBED61-A06A-D64B-BE90-E9B267D15700.root"
+  },
+  "mc_ttbar_2l2nu_ul16": {
+   "bytes_read": 67150556,
+   "entries_per_s": 1043.0,
+   "entries_read": 100000,
+   "errors": [],
+   "frac_e15_mu15": 0.31045,
+   "missing": [],
+   "n_branches": 1504,
+   "n_entries": 136000,
+   "opened_with": {
+    "handler": "HTTPSource",
+    "open_s": 2.53,
+    "url": "https://opendata.cern.ch/eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/089E6E3A-DFD1-7148-BD6F-F611D22A1B62.root"
+   },
+   "read_s": 95.88,
+   "uri": "root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/120000/089E6E3A-DFD1-7148-BD6F-F611D22A1B62.root"
+  }
+ },
+ "records": {
+  "data_muoneg_2016G": {
+   "doi": "10.7483/OPENDATA.CMS.LHU6.56MQ",
+   "n_uris_found": 29,
+   "number_events": 33854612,
+   "number_files": 29,
+   "recid": "30528",
+   "size": 35596555653,
+   "title": "/MuonEG/Run2016G-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD"
+  },
+  "data_muoneg_2016H": {
+   "doi": "10.7483/OPENDATA.CMS.9VSG.QAKY",
+   "n_uris_found": 19,
+   "number_events": 29236516,
+   "number_files": 19,
+   "recid": "30561",
+   "size": 32122335193,
+   "title": "/MuonEG/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD"
+  },
+  "mc_ttbar_2l2nu_ul16": {
+   "doi": "10.7483/OPENDATA.CMS.4RTG.JPI2",
+   "n_uris_found": 49,
+   "number_events": 43546000,
+   "number_files": 49,
+   "recid": "67801",
+   "size": 91175567890,
+   "title": "/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+  }
+ },
+ "searches": {
+  "DY_M10to50": {
+   "hits": [
+    {
+     "doi": "10.7483/OPENDATA.CMS.AWJC.QQRN",
+     "number_events": 22388550,
+     "number_files": 34,
+     "recid": "35633",
+     "size": 17982656451,
+     "title": "/DYJetsToLL_M-10to50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+    },
+    {
+     "doi": "10.7483/OPENDATA.CMS.LTR0.NI5O",
+     "number_events": 23706672,
+     "number_files": 217,
+     "recid": "35632",
+     "size": 736723462782,
+     "title": "/DYJetsToLL_M-10to50_TuneCP5_13TeV-madgraphMLM-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    }
+   ],
+   "q": "DYJetsToLL_M-10to50_TuneCP5_13TeV-madgraphMLM-pythia8 RunIISummer20UL16NanoAODv9",
+   "total": 2
+  },
+  "DY_M50": {
+   "hits": [
+    {
+     "doi": "10.7483/OPENDATA.CMS.C8WO.NJUN",
+     "number_events": 71839442,
+     "number_files": 41,
+     "recid": "35669",
+     "size": 91180280562,
+     "title": "/DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+    },
+    {
+     "doi": "10.7483/OPENDATA.CMS.ZIZ9.0YL1",
+     "number_events": 73859224,
+     "number_files": 822,
+     "recid": "35668",
+     "size": 2796789870329,
+     "title": "/DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    }
+   ],
+   "q": "DYJetsToLL_M-50_TuneCP5_13TeV-amcatnloFXFX-pythia8 RunIISummer20UL16NanoAODv9",
+   "total": 2
+  },
+  "WW_2l2nu": {
+   "hits": [
+    {
+     "doi": "10.7483/OPENDATA.CMS.TZ1Q.TQDV",
+     "number_events": 2900000,
+     "number_files": 7,
+     "recid": "72676",
+     "size": 4297086161,
+     "title": "/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+    },
+    {
+     "doi": "10.7483/OPENDATA.CMS.FCJ4.BOHA",
+     "number_events": 2900000,
+     "number_files": 50,
+     "recid": "72675",
+     "size": 109184869204,
+     "title": "/WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    }
+   ],
+   "q": "WWTo2L2Nu_TuneCP5_13TeV-powheg-pythia8 RunIISummer20UL16NanoAODv9",
+   "total": 2
+  },
+  "eta_t_or_A365": {
+   "hits": [],
+   "q": "HpseudoToTTTo2L2Nu_m365 RunIISummer20UL16NanoAODv9",
+   "total": 0
+  },
+  "luminosity_2016": {
+   "hits": [
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": 6,
+     "recid": "1055",
+     "size": 3024814,
+     "title": "CMS luminosity information, for 2015 CMS open data"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": 6,
+     "recid": "1059",
+     "size": 21285548,
+     "title": "CMS luminosity information for 13TeV proton-proton collision data taken in 2016"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": null,
+     "recid": null,
+     "size": null,
+     "title": "CMS Guide to research use of CMS Open Data"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": null,
+     "recid": null,
+     "size": null,
+     "title": "CMS Pile-up simulation"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": null,
+     "recid": null,
+     "size": null,
+     "title": "Guide to the CMS Trigger System"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": null,
+     "recid": "14220",
+     "size": null,
+     "title": "CMS list of validated runs Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON.txt"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": null,
+     "recid": "14221",
+     "size": null,
+     "title": "CMS list of validated runs Cert_271036-284044_13TeV_Legacy2016_Collisions16_JSON_MuonPhys.txt"
+    },
+    {
+     "doi": null,
+     "number_events": null,
+     "number_files": null,
+     "recid": null,
+     "size": null,
+     "title": "CMS releases open data for Machine Learning"
+    }
+   ],
+   "q": "CMS luminosity information 2016",
+   "total": 10
+  },
+  "tW_antitop": {
+   "hits": [],
+   "q": "ST_tW_antitop_5f_NoFullyHadronicDecays RunIISummer20UL16NanoAODv9",
+   "total": 0
+  },
+  "tW_top": {
+   "hits": [],
+   "q": "ST_tW_top_5f_NoFullyHadronicDecays RunIISummer20UL16NanoAODv9",
+   "total": 0
+  },
+  "ttbar_hdamp_up": {
+   "hits": [
+    {
+     "doi": "10.7483/OPENDATA.CMS.C2PE.1351",
+     "number_events": 18790000,
+     "number_files": 24,
+     "recid": "67777",
+     "size": 39500316199,
+     "title": "/TTTo2L2Nu_hdampUP_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+    },
+    {
+     "doi": "10.7483/OPENDATA.CMS.WYWR.BXH4",
+     "number_events": 18874000,
+     "number_files": 443,
+     "recid": "67776",
+     "size": 936900064852,
+     "title": "/TTTo2L2Nu_hdampUP_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    }
+   ],
+   "q": "TTTo2L2Nu_hdampUP_TuneCP5_13TeV-powheg-pythia8 RunIISummer20UL16NanoAODv9",
+   "total": 2
+  },
+  "ttbar_mtop1715": {
+   "hits": [
+    {
+     "doi": "10.7483/OPENDATA.CMS.Y2SY.FZ1I",
+     "number_events": 16976000,
+     "number_files": 72,
+     "recid": "67793",
+     "size": 35640384011,
+     "title": "/TTTo2L2Nu_mtop171p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+    },
+    {
+     "doi": "10.7483/OPENDATA.CMS.G3JJ.25AW",
+     "number_events": 17209000,
+     "number_files": 423,
+     "recid": "67792",
+     "size": 851000601618,
+     "title": "/TTTo2L2Nu_mtop171p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    }
+   ],
+   "q": "TTTo2L2Nu_mtop171p5_TuneCP5_13TeV-powheg-pythia8 RunIISummer20UL16NanoAODv9",
+   "total": 2
+  },
+  "ttbar_mtop1735": {
+   "hits": [
+    {
+     "doi": "10.7483/OPENDATA.CMS.F0KY.EWZX",
+     "number_events": 18601000,
+     "number_files": 16,
+     "recid": "67795",
+     "size": 38999962479,
+     "title": "/TTTo2L2Nu_mtop173p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16NanoAODv9-106X_mcRun2_asymptotic_v17-v1/NANOAODSIM"
+    },
+    {
+     "doi": "10.7483/OPENDATA.CMS.4Q30.JPXA",
+     "number_events": 18685000,
+     "number_files": 429,
+     "recid": "67794",
+     "size": 926442753489,
+     "title": "/TTTo2L2Nu_mtop173p5_TuneCP5_13TeV-powheg-pythia8/RunIISummer20UL16MiniAODv2-106X_mcRun2_asymptotic_v17-v1/MINIAODSIM"
+    }
+   ],
+   "q": "TTTo2L2Nu_mtop173p5_TuneCP5_13TeV-powheg-pythia8 RunIISummer20UL16NanoAODv9",
+   "total": 2
+  },
+  "validated_runs_2016": {
+   "hits": [],
+   "q": "CMS 2016 validated runs list Collisions16 JSON",
+   "total": 0
+  }
+ },
+ "version": "0.1.0",
+ "versions": {
+  "awkward": "2.15.1",
+  "numpy": "2.5.5",
+  "uproot": "5.7.8"
+ }
+}

@@ -1,0 +1,13 @@
+test_branch_lists_unique (test_cmsprobe.TestHelpers.test_branch_lists_unique) ... ok
+test_extract_empty (test_cmsprobe.TestHelpers.test_extract_empty) ... ok
+test_extract_nested_unique_in_order (test_cmsprobe.TestHelpers.test_extract_nested_unique_in_order) ... ok
+test_extrapolate (test_cmsprobe.TestHelpers.test_extrapolate) ... ok
+test_missing (test_cmsprobe.TestHelpers.test_missing) ... ok
+test_record_summary (test_cmsprobe.TestHelpers.test_record_summary) ... ok
+test_url_forms (test_cmsprobe.TestHelpers.test_url_forms) ... ok
+test_url_forms_rejects_other_hosts (test_cmsprobe.TestHelpers.test_url_forms_rejects_other_hosts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
