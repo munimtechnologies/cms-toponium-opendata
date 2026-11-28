@@ -1,0 +1,69 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "cmsskim-tt-p2-v1",
+ "id": "cb144a059024",
+ "field": "science",
+ "run": "20261124T162325Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-11-28T21:52:19.252519+00:00",
+ "finished_at": "2026-11-28T22:54:38.985590+00:00",
+ "duration_seconds": 3739,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 360.0
+ },
+ "peak_memory_gb": 0.28,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'uproot>=5.3,<6' 'awkward>=2.6,<3' numpy fsspec aiohttp requests",
+   "exit": 0,
+   "seconds": 11
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python -m py_compile cmsskim.py test_cmsskim.py && python -m unittest -v test_cmsskim > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && sha256sum cmsskim.py test_cmsskim.py PREREG-CMSTOPO-v0.1.md | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 20700 python cmsskim.py --sample tt --part 2 --nparts 4 --max-minutes 320 --step 20000 --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^CMSSKIM_' /out/run.txt | tail -n 60; tail -n 25 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1802
+  }
+ ],
+ "out_files": [
+  "run.txt",
+  "sha256.txt",
+  "skim-tt-p2.json",
+  "skim-tt-p2.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 6,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-03-cd stdout] 55110 sumw=7.87472e+07 sumw_runs=7.87472e+07 180s\nCMSSKIM_GENCHECK has_gen=1.0000 hard=20000 fallback=0 none=0\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/270000/23B6A249-0CDD-BC4A-A2B8-ED3C9E1F8860.root entries=516000 sel=26239 sumw=3.72109e+07 sumw_runs=3.72109e+07 78s\nCMSSKIM_GENCHECK has_gen=1.0000 hard=5000 fallback=0 none=0\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/280000/F54BE4B6-A086-B24D-B11A-AF07FF7703DE.root entries=5000 sel=224 sumw=359420 sumw_runs=359420 3s\nCMSSKIM_GENCHECK has_gen=1.0000 hard=20000 fallback=0 none=0\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/mc/RunIISummer20UL16NanoAODv9/TTTo2L2Nu_TuneCP5_13TeV-powheg-pythia8/NANOAODSIM/106X_mcRun2_asymptotic_v17-v1/70000/A88779C1-45D8-5344-948D-316E98B248C7.root entries=165000 sel=8349 sumw=1.18982e+07 sumw_runs=1.18982e+07 26s\nCMSSKIM_RECORD_DONE 67801 done=12 failed=0 skipped_time=0 entries=11287000 sel_nom=570671\nCMSSKIM_DONE files_ok=12 minutes=30.0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261124T162325Z-science\\cmstopo)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-cmsskim-tt-p2, kept for later jobs)"
+ },
+ "note": ""
+}
