@@ -1,0 +1,76 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "cmsfit-asimov-v1",
+ "id": "63eebc755c26",
+ "field": "science",
+ "run": "20261201T001150Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "tango",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T18:14:24.846329+00:00",
+ "finished_at": "2026-12-03T18:17:10.290738+00:00",
+ "duration_seconds": 165,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 100.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'numpy>=1.26,<3' 'scipy>=1.11,<2'",
+   "exit": 0,
+   "seconds": 8
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_code.py code-pins.json > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; sha256sum pin_code.py code-pins.json >> /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile cmsfit.py test_cmsfit.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_cmsfit > /out/tests.txt 2>&1; rc=$?; tail -n 40 /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 10
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum cmsfit.py test_cmsfit.py AMENDMENT-CMSTOPO-0.1.1.md manifest.json | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 5000 python cmsfit.py --mode asimov --fetch manifest.json --skim-dir /work/skims --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^CMSFIT_' /out/run.txt | cut -c1-600; tail -n 20 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 13
+  }
+ ],
+ "out_files": [
+  "cmsfit-asimov.json",
+  "cmsfit-asimov.txt",
+  "pin_code.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] 4e212cbce5b2\nCMSFIT_FETCH OK results/cmsskim-dy-v1/skim-dy-p0.json 1ae78fa9e0b349699e079f11d6ad49db91526d7f\nCMSFIT_SKIMS n=6 kinds=['bkg', 'tt'] samples=['dy', 'tt', 'tw']\nCMSFIT_GATE G1 PASS \nCMSFIT_YIELDS {\"tt_low\": 13888.581507723506, \"tt_rest\": 59522.621752961066, \"tW\": 3547.5103117018916, \"other\": 314.8951200982821, \"S_per_pb\": {\"singlet\": 64.3931545207887, \"triplet\": 61.508936803199155, \"unchanged\": 63.17121876805192}, \"D_win\": -0.43528146281437535, \"max_delta\": 0.08715346953599905}\nCMSFIT_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 k_tt=1.0000 Z_A=1.732 G4=True lo68=3.8 hi68=13.8\nCMSFIT_ASIMOV target=singlet mu_true=6.4 mu_hat=6.400 k_tt=1.0000 Z_A=1.264 G4=True lo68=None hi68=None\nCMSFIT_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 k_tt=1.0000 Z_A=1.146 G4=True lo68=None hi68=None\nCMSFIT_ASIMOV target=triplet mu_true=6.4 mu_hat=6.400 k_tt=1.0000 Z_A=0.835 G4=True lo68=None hi68=None\nCMSFIT_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 k_tt=1.0000 Z_A=1.348 G4=True lo68=None hi68=None\nCMSFIT_ASIMOV target=unchanged mu_true=6.4 mu_hat=6.400 k_tt=1.0000 Z_A=0.983 G4=True lo68=None hi68=None\nCMSFIT_H4 Z_A=1.732 Z_A_6.4=1.264 G4=True grade=MEDIUM\nCMSFIT_DONE seconds=12.8\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261201T001150Z-science\\cmsfit-asimov)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-cmsfit-asimov, kept for later jobs)"
+ },
+ "note": ""
+}
