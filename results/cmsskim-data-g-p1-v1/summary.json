@@ -1,0 +1,76 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "cmsskim-data-g-p1-v1",
+ "id": "49e7d8ef2cff",
+ "field": "science",
+ "run": "20261202T200526Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-04T18:37:56.006698+00:00",
+ "finished_at": "2026-12-04T19:04:25.514602+00:00",
+ "duration_seconds": 1589,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 360.0
+ },
+ "peak_memory_gb": 0.18,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'uproot>=5.3,<6' 'awkward>=2.6,<3' numpy fsspec aiohttp requests",
+   "exit": 0,
+   "seconds": 15
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_code.py code-pins.json > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; sha256sum pin_code.py code-pins.json >> /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m py_compile cmsskim.py test_cmsskim.py && python -m unittest -v test_cmsskim > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum cmsskim.py test_cmsskim.py PREREG-CMSTOPO-v0.1.md | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 20700 python cmsskim.py --sample data_G --part 1 --nparts 2 --max-minutes 320 --step 25000 --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^CMSSKIM_' /out/run.txt | tail -n 60; tail -n 25 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1193
+  }
+ ],
+ "out_files": [
+  "pin_code.txt",
+  "run.txt",
+  "sha256.txt",
+  "skim-data_G-p1.json",
+  "skim-data_G-p1.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] sel=1159 sumw=0 sumw_runs=0 65s\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/915A589D-2199-5647-BBA0-31C2C0D455BA.root entries=1538240 sel=1504 sumw=0 sumw_runs=0 90s\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/B2379F30-0CB4-094B-B5A2-9A7CD9747D86.root entries=629273 sel=564 sumw=0 sumw_runs=0 40s\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/C773A128-DE5A-2B47-B2A9-493ACB009702.root entries=1739089 sel=1661 sumw=0 sumw_runs=0 178s\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/DC3EA7B9-59D1-0043-9B23-5DBFBE16FEB5.root entries=352661 sel=347 sumw=0 sumw_runs=0 24s\nCMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016G/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/FD1265DB-83E7-2B40-BC96-E79973AB3379.root entries=1494669 sel=1364 sumw=0 sumw_runs=0 91s\nCMSSKIM_RECORD_DONE 30528 done=14 failed=0 skipped_time=0 entries=14651975 sel_nom=14045\nCMSSKIM_DONE files_ok=14 minutes=19.9\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261202T200526Z-science\\cmsskim-pin)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-cmsskim-data-g-p1, kept for later jobs)"
+ },
+ "note": ""
+}
