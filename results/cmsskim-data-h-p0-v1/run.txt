@@ -1,0 +1,17 @@
+CMSSKIM_START version=0.1.0 sample=data_H part=0/2 python=3.12.16 numpy=2.5.5 uproot=5.7.8 awkward=2.15.1
+CMSSKIM_GOLDEN runs=393
+CMSSKIM_RECORD 30561 /MuonEG/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD files_assigned=10
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/0E3D51CB-3B75-974F-B868-0E2ABA272073.root entries=1480020 sel=1860 sumw=0 sumw_runs=0 86s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/44ACDBDB-29A1-994F-B821-D6693C71ABB2.root entries=1438652 sel=1777 sumw=0 sumw_runs=0 91s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/EA4D33D5-30F3-FE4F-A440-23B1710D0F8C.root entries=1935080 sel=2312 sumw=0 sumw_runs=0 128s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/7C3917D1-D86C-B147-9252-46DA98701BDA.root entries=1484736 sel=1837 sumw=0 sumw_runs=0 98s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/7E26100C-3905-DD40-9416-E072BC4435C9.root entries=1483701 sel=1856 sumw=0 sumw_runs=0 84s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/8F1BEBF6-5D51-2747-8F0B-743295AC123E.root entries=1848021 sel=2373 sumw=0 sumw_runs=0 104s
+CMSSKIM_FILE RETRY 0 root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/AB048B10-E5F3-424C-BE17-88833817500B.root CoalescedReadError("failed to read 'https://opendata.cern.ch/eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/AB048B10-E5F3-424C-BE17-88833817500B.root' bytes 1183381254:1183386379: ClientResponseError(RequestInfo(url=URL('https://opendata.cern.ch/eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/AB048B10-E5F3-424C-BE17-88833817500B.root'), 
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/AB048B10-E5F3-424C-BE17-88833817500B.root entries=1233929 sel=1622 sumw=0 sumw_runs=0 73s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/E7541429-CA5F-8843-B1D4-3831F0D04520.root entries=1920961 sel=2483 sumw=0 sumw_runs=0 164s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/39C715C2-9762-F241-B92B-EEBB144215ED.root entries=1132532 sel=1410 sumw=0 sumw_runs=0 78s
+CMSSKIM_FILE RETRY 0 root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/F9C9DE55-BF82-C146-A686-212C1731C11C.root TimeoutError("failed to read 'https://opendata.cern.ch/eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/F9C9DE55-BF82-C146-A686-212C1731C11C.root' bytes 429688444:429849197: TimeoutError()")
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/F9C9DE55-BF82-C146-A686-212C1731C11C.root entries=1431415 sel=1804 sumw=0 sumw_runs=0 96s
+CMSSKIM_RECORD_DONE 30561 done=10 failed=0 skipped_time=0 entries=15389047 sel_nom=19334
+CMSSKIM_DONE files_ok=10 minutes=36.4

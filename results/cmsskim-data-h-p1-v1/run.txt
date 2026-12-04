@@ -1,0 +1,14 @@
+CMSSKIM_START version=0.1.0 sample=data_H part=1/2 python=3.12.16 numpy=2.5.5 uproot=5.7.8 awkward=2.15.1
+CMSSKIM_GOLDEN runs=393
+CMSSKIM_RECORD 30561 /MuonEG/Run2016H-UL2016_MiniAODv2_NanoAODv9-v1/NANOAOD files_assigned=9
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/376E1443-7057-8343-8D26-19B7A4738DBF.root entries=1336482 sel=1669 sumw=0 sumw_runs=0 72s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/130000/68511BF8-FFFC-514B-99C5-1CB3412BD2A0.root entries=1354350 sel=1701 sumw=0 sumw_runs=0 79s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/36BC5C7A-B9C9-B046-8FDD-4F07105079B9.root entries=1349699 sel=1647 sumw=0 sumw_runs=0 93s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/7D136565-EF3A-9D4E-BCCC-FE7CFCCE160E.root entries=1663075 sel=1902 sumw=0 sumw_runs=0 105s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/8B72832E-0FB0-8F46-8E07-443C38940D06.root entries=2015760 sel=2334 sumw=0 sumw_runs=0 130s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/A822CD17-993E-F644-9A6D-69E68C0C2B83.root entries=2240429 sel=2744 sumw=0 sumw_runs=0 141s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/280000/BBFAFA29-5B00-6448-9DB8-B3103E0777D5.root entries=901898 sel=1130 sumw=0 sumw_runs=0 72s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/31C7E1B3-462B-7C41-8B5C-C22A3770E57C.root entries=1411416 sel=1726 sumw=0 sumw_runs=0 92s
+CMSSKIM_FILE OK root://eospublic.cern.ch//eos/opendata/cms/Run2016H/MuonEG/NANOAOD/UL2016_MiniAODv2_NanoAODv9-v1/70000/934610B3-12B4-3D43-8646-A32259D32633.root entries=1574360 sel=1780 sumw=0 sumw_runs=0 96s
+CMSSKIM_RECORD_DONE 30561 done=9 failed=0 skipped_time=0 entries=13847469 sel_nom=16633
+CMSSKIM_DONE files_ok=9 minutes=14.7
