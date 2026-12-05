@@ -1,0 +1,20 @@
+CMSFIT_START version=0.1.0 mode=data python=3.12.15 numpy=2.5.5 scipy=1.18.1
+CMSFIT_SKIMS n=10 kinds=['bkg', 'data', 'tt'] samples=['data_G', 'data_H', 'dy', 'tt', 'tw']
+CMSFIT_GATE G1 PASS 
+CMSFIT_YIELDS {"tt_low": 13888.581507723506, "tt_rest": 59522.621752961066, "tW": 3547.5103117018916, "other": 314.8951200982821, "S_per_pb": {"singlet": 64.3931545207887, "triplet": 61.508936803199155, "unchanged": 63.17121876805192}, "D_win": -0.43528146281437535, "max_delta": 0.08715346953599905}
+CMSFIT_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 k_tt=1.0000 Z_A=1.732 G4=True lo68=3.8 hi68=13.8
+CMSFIT_ASIMOV target=singlet mu_true=6.4 mu_hat=6.400 k_tt=1.0000 Z_A=1.264 G4=True lo68=None hi68=None
+CMSFIT_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 k_tt=1.0000 Z_A=1.146 G4=True lo68=None hi68=None
+CMSFIT_ASIMOV target=triplet mu_true=6.4 mu_hat=6.400 k_tt=1.0000 Z_A=0.835 G4=True lo68=None hi68=None
+CMSFIT_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 k_tt=1.0000 Z_A=1.348 G4=True lo68=None hi68=None
+CMSFIT_ASIMOV target=unchanged mu_true=6.4 mu_hat=6.400 k_tt=1.0000 Z_A=0.983 G4=True lo68=None hi68=None
+CMSFIT_H4 Z_A=1.732 Z_A_6.4=1.264 G4=True grade=MEDIUM
+CMSFIT_GATE G2 PASS 
+CMSFIT_DATA target=singlet mu_hat=20.364 k_tt=0.8503 Z=3.703 nll_sb=29.3228 nll_b=36.1803 G4=True lo68=14.9 hi68=25.9
+CMSFIT_DATA target=triplet mu_hat=34.944 k_tt=0.8386 Z=4.296 nll_sb=26.9539 nll_b=36.1803 G4=True lo68=None hi68=None
+CMSFIT_DATA target=unchanged mu_hat=29.995 k_tt=0.8447 Z=4.292 nll_sb=26.9695 nll_b=36.1803 G4=True lo68=None hi68=None
+CMSFIT_INFO no_thr mu_hat=22.001 Z=4.751 | stat_only mu_hat=22.390 Z=7.304
+CMSFIT_GATE G3 PASS k_tt=0.8503
+CMSFIT_GATE G4 PASS sb_spread=0.00000 b_spread=0.00000
+CMSFIT_GRADES H1=EVIDENCE H2=HIGHER H3=NOT SINGLET (Z=3.703 mu_hat=20.364 [14.9, 25.9])
+CMSFIT_DONE seconds=46.6
