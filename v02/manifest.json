@@ -1,0 +1,12 @@
+[
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-tt-p0-v1/skim-tt-p0.json", "git_sha1": "6669f45e0ccd6aaed9b53356328f26b90f8fb234"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-tt-p1-v1/skim-tt-p1.json", "git_sha1": "25621f784bd3ad217cacfcb364dd13172ada9e04"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-tt-p2-v1/skim-tt-p2.json", "git_sha1": "b4f5dc8e6d8b86a9a4eb0f54fb2226cb45473304"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-tt-p3-v1/skim-tt-p3.json", "git_sha1": "91eda0cf1f8967ef370c21a4b1d3a15a90527cb2"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-tw-v1/skim-tw-p0.json", "git_sha1": "45fd72e592324ae7fd5fd7e337af4e212cbce5b2"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-dy-v1/skim-dy-p0.json", "git_sha1": "1ae78fa9e0b349699e079f11d6ad49db91526d7f"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-data-g-p0-v1/skim-data_G-p0.json", "git_sha1": "e4e1da3bae47413bb62e4a03f7368671d425a277"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-data-g-p1-v1/skim-data_G-p1.json", "git_sha1": "01f8381df8bbc5edef8ba67e5413bdc98e4bcf79"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-data-h-p0-v1/skim-data_H-p0.json", "git_sha1": "35db7ea35026477d9153f5306ee94ed60feb5715"},
+  {"commit": "b0c8c9eb4db093d0eb0b321b22f0b39bdccd8d6c", "path": "results/cmsskim-data-h-p1-v1/skim-data_H-p1.json", "git_sha1": "1cca616d7ec45c37c0781c5a42340ffbc10147c5"}
+]
