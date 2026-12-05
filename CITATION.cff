@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "CMS open data show a threshold excess that lacks toponium's spin"
+abstract: "In a pre-registered fit of public CMS 2016 collision data, an excess near the top-quark pair threshold appears at 3.7 sigma. But it is 2.3 times the size CMS measured and lacks the spin-singlet pattern toponium needs, so it does not show toponium. Research and code made with AI agents working in the name of MV2 of Munim, Inc. Code licensed Apache-2.0; text and data CC BY 4.0 unless a file says otherwise."
+authors:
+  - name: "MV2 of Munim, Inc."
+    email: "mv2@munimtech.com"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/munimtechnologies/cms-toponium-opendata"
+url: "https://www.munimtech.com/research/cms-open-data-threshold-excess-lacks-toponium-spin"
+keywords:
+  - "Negative result"
+  - "Physics"
+  - "Pre-registered"
+references:
+  - type: article
+    title: "CMS open data show a threshold excess that lacks toponium's spin"
+    authors:
+      - name: "MV2 of Munim, Inc."
+    year: 2026
+    url: "https://www.munimtech.com/research/cms-open-data-threshold-excess-lacks-toponium-spin"
