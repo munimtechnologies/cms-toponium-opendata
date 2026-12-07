@@ -1,0 +1,92 @@
+{
+ "bins": [
+  {
+   "m_llbb_gev": "0-160",
+   "data": 679.0,
+   "prefit": 664.3,
+   "postfit_singlet": 629.6,
+   "data_over_prefit": 1.0222,
+   "data_minus_postfit": 49.4
+  },
+  {
+   "m_llbb_gev": "160-200",
+   "data": 3600.0,
+   "prefit": 3774.5,
+   "postfit_singlet": 3529.2,
+   "data_over_prefit": 0.9538,
+   "data_minus_postfit": 70.8
+  },
+  {
+   "m_llbb_gev": "200-240",
+   "data": 8053.0,
+   "prefit": 9120.4,
+   "postfit_singlet": 8257.1,
+   "data_over_prefit": 0.883,
+   "data_minus_postfit": -204.1
+  },
+  {
+   "m_llbb_gev": "240-280",
+   "data": 10671.0,
+   "prefit": 12018.3,
+   "postfit_singlet": 10594.0,
+   "data_over_prefit": 0.8879,
+   "data_minus_postfit": 77.0
+  },
+  {
+   "m_llbb_gev": "280-330",
+   "data": 12150.0,
+   "prefit": 13997.3,
+   "postfit_singlet": 12125.1,
+   "data_over_prefit": 0.868,
+   "data_minus_postfit": 24.9
+  },
+  {
+   "m_llbb_gev": "330-400",
+   "data": 12135.0,
+   "prefit": 14113.3,
+   "postfit_singlet": 12206.9,
+   "data_over_prefit": 0.8598,
+   "data_minus_postfit": -71.9
+  },
+  {
+   "m_llbb_gev": "400-500",
+   "data": 9933.0,
+   "prefit": 11424.4,
+   "postfit_singlet": 9866.0,
+   "data_over_prefit": 0.8695,
+   "data_minus_postfit": 67.0
+  },
+  {
+   "m_llbb_gev": "500-650",
+   "data": 6292.0,
+   "prefit": 7275.9,
+   "postfit_singlet": 6307.7,
+   "data_over_prefit": 0.8648,
+   "data_minus_postfit": -15.7
+  },
+  {
+   "m_llbb_gev": ">650",
+   "data": 4250.0,
+   "prefit": 4885.2,
+   "postfit_singlet": 4284.9,
+   "data_over_prefit": 0.87,
+   "data_minus_postfit": -34.9
+  }
+ ],
+ "total": {
+  "data": 67763.0,
+  "prefit": 77273.6,
+  "data_over_prefit": 0.8769
+ },
+ "singlet_template_per_pb_by_m_bin": [
+  2.98,
+  14.35,
+  21.4,
+  11.99,
+  4.6,
+  3.53,
+  2.59,
+  1.69,
+  1.27
+ ]
+}

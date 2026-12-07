@@ -1,0 +1,15 @@
+DIAG_INPUT sha256=234628e224c2a6e0601f6217383fd79b359d915f6afaf2e63f287bafd2653deb bytes=48195
+DIAG_MBIN 0-160 data=679.0 prefit=664.3 postfit=629.6 ratio=1.0222 diff=49.4
+DIAG_MBIN 160-200 data=3600.0 prefit=3774.5 postfit=3529.2 ratio=0.9538 diff=70.8
+DIAG_MBIN 200-240 data=8053.0 prefit=9120.4 postfit=8257.1 ratio=0.883 diff=-204.1
+DIAG_MBIN 240-280 data=10671.0 prefit=12018.3 postfit=10594.0 ratio=0.8879 diff=77.0
+DIAG_MBIN 280-330 data=12150.0 prefit=13997.3 postfit=12125.1 ratio=0.868 diff=24.9
+DIAG_MBIN 330-400 data=12135.0 prefit=14113.3 postfit=12206.9 ratio=0.8598 diff=-71.9
+DIAG_MBIN 400-500 data=9933.0 prefit=11424.4 postfit=9866.0 ratio=0.8695 diff=67.0
+DIAG_MBIN 500-650 data=6292.0 prefit=7275.9 postfit=6307.7 ratio=0.8648 diff=-15.7
+DIAG_MBIN >650 data=4250.0 prefit=4885.2 postfit=4284.9 ratio=0.87 diff=-34.9
+DIAG_TOTAL {"data": 67763.0, "prefit": 77273.6, "data_over_prefit": 0.8769}
+DIAG_SIGNAL [2.98, 14.35, 21.4, 11.99, 4.6, 3.53, 2.59, 1.69, 1.27]
+DIAG_CHECK OK mismatches=0
+f31a839ea2e43d63e95bfbcb12908dc2475f03a5c65ce8153561fe4db00d4991  diag_mbins.py
+85d00ef1fbd24af285439c177082d74f49b970eb77c20f2e43b20e71e7c1743d  posthoc-mbins.json

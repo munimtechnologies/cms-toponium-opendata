@@ -1,0 +1,47 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "cmsdiag-mbins-v1",
+ "id": "42990aca5e20",
+ "field": "science",
+ "run": "20261205T083849Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-06T11:12:50.257528+00:00",
+ "finished_at": "2026-12-06T11:18:49.680251+00:00",
+ "duration_seconds": 359,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 90.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": null,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python diag_mbins.py --fetch-ref main --expect posthoc-mbins.json --out /out/diag.json > /out/diag.txt 2>&1; rc=$?; cat /out/diag.txt; sha256sum diag_mbins.py posthoc-mbins.json >> /out/diag.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  }
+ ],
+ "out_files": [
+  "diag.json",
+  "diag.txt"
+ ],
+ "out_files_total": 2,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-01-cd stdout] DIAG_INPUT sha256=234628e224c2a6e0601f6217383fd79b359d915f6afaf2e63f287bafd2653deb bytes=48195\nDIAG_MBIN 0-160 data=679.0 prefit=664.3 postfit=629.6 ratio=1.0222 diff=49.4\nDIAG_MBIN 160-200 data=3600.0 prefit=3774.5 postfit=3529.2 ratio=0.9538 diff=70.8\nDIAG_MBIN 200-240 data=8053.0 prefit=9120.4 postfit=8257.1 ratio=0.883 diff=-204.1\nDIAG_MBIN 240-280 data=10671.0 prefit=12018.3 postfit=10594.0 ratio=0.8879 diff=77.0\nDIAG_MBIN 280-330 data=12150.0 prefit=13997.3 postfit=12125.1 ratio=0.868 diff=24.9\nDIAG_MBIN 330-400 data=12135.0 prefit=14113.3 postfit=12206.9 ratio=0.8598 diff=-71.9\nDIAG_MBIN 400-500 data=9933.0 prefit=11424.4 postfit=9866.0 ratio=0.8695 diff=67.0\nDIAG_MBIN 500-650 data=6292.0 prefit=7275.9 postfit=6307.7 ratio=0.8648 diff=-15.7\nDIAG_MBIN >650 data=4250.0 prefit=4885.2 postfit=4284.9 ratio=0.87 diff=-34.9\nDIAG_TOTAL {\"data\": 67763.0, \"prefit\": 77273.6, \"data_over_prefit\": 0.8769}\nDIAG_SIGNAL [2.98, 14.35, 21.4, 11.99, 4.6, 3.53, 2.59, 1.69, 1.27]\nDIAG_CHECK OK mismatches=0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261205T083849Z-science\\cms)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-cmsdiag-mbins, kept for later jobs)"
+ },
+ "note": ""
+}

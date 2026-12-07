@@ -1,0 +1,29 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261205T083849Z-science\\compete\\cmsdiag-mbins\\job.json",
+ "normalized": {
+  "id": "42990aca5e20",
+  "name": "cmsdiag-mbins-v1",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261205T083849Z-science\\compete\\cmsdiag-mbins\\job.json",
+  "run": "20261205T083849Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261205T083849Z-science\\cms",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python diag_mbins.py --fetch-ref main --expect posthoc-mbins.json --out /out/diag.json > /out/diag.txt 2>&1; rc=$?; cat /out/diag.txt; sha256sum diag_mbins.py posthoc-mbins.json >> /out/diag.txt; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "cmsdiag-mbins",
+  "cpu": 1,
+  "memory_gb": 1,
+  "timeout_minutes": 90.0,
+  "host_choice": "any"
+ }
+}

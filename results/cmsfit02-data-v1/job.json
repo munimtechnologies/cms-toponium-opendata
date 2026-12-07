@@ -1,0 +1,60 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261205T141715Z-science\\compete\\cmsfit02-data\\job.json",
+ "normalized": {
+  "id": "7c727f54ec62",
+  "name": "cmsfit02-data-v1",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261205T141715Z-science\\compete\\cmsfit02-data\\job.json",
+  "run": "20261205T141715Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261205T141715Z-science\\cms02",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q 'numpy>=1.26,<3' 'scipy>=1.11,<2'",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python pin_code.py code-pins.json > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; sha256sum pin_code.py code-pins.json >> /out/pin_code.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python check_prereg_02.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && python -m py_compile cmsfit.py cmsfit02.py test_cmsfit.py test_cmsfit02.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_cmsfit test_cmsfit02 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|Error' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work && sha256sum cmsfit.py test_cmsfit.py cmsfit02.py test_cmsfit02.py check_prereg_02.py AMENDMENT-CMSTOPO-0.2.md AMENDMENT-CMSTOPO-0.1.1.md manifest.json | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-05-cd",
+    "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 1800 python cmsfit02.py --mode selftest --no-scan --out-dir /out/selftest > /out/selftest.txt 2>&1; rc=$?; grep -E '^CMSFIT02_' /out/selftest.txt | cut -c1-400; tail -n 5 /out/selftest.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-06-cd",
+    "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 9000 python cmsfit02.py --mode data --fetch manifest.json --skim-dir /work/skims --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^CMSFIT02_|^CMSFIT_FETCH' /out/run.txt | cut -c1-600; tail -n 20 /out/run.txt; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "cmsfit02-data",
+  "cpu": 1,
+  "memory_gb": 1,
+  "timeout_minutes": 180.0,
+  "host_choice": "any"
+ }
+}

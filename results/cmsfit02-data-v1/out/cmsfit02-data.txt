@@ -1,0 +1,15 @@
+CMSFIT02_START version=0.2.0 cmsfit=0.1.0 mode=data python=3.12.15 numpy=2.5.5 scipy=1.18.1
+CMSFIT02_GATE G1 PASS 
+CMSFIT02_GATE G2 PASS 
+CMSFIT02_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 Z_A=1.357 G4=True
+CMSFIT02_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.299 G4=True
+CMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.784 G4=True
+CMSFIT02_R3 Z_A=1.357 grade=INFORMATIVE
+CMSFIT02_DATA target=singlet mu_hat=8.528 Z=1.409 nll_sb=19.7113 nll_b=20.7036 G4=True 2nll_sb=39.42 lo68=2.5 hi68=14.6 a=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003]
+CMSFIT02_DATA target=triplet mu_hat=35.409 Z=1.371 nll_sb=19.7635 nll_b=20.7036 G4=True 2nll_sb=39.53 lo68=None hi68=None a=[0.9191, 0.8333, 0.8068, 0.8464, 0.8473, 0.8282, 0.8378, 0.8199, 0.8075]
+CMSFIT02_DATA target=unchanged mu_hat=16.831 Z=1.626 nll_sb=19.3815 nll_b=20.7036 G4=True 2nll_sb=38.76 lo68=None hi68=None a=[1.0057, 0.909, 0.8543, 0.8671, 0.8542, 0.8325, 0.8401, 0.8211, 0.8037]
+CMSFIT02_GATE G3p PASS a_sb=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003] a_b=[1.0778, 0.9732, 0.8933, 0.8811, 0.8564, 0.8327, 0.838, 0.8175, 0.795]
+CMSFIT02_GATE G4 PASS sb_spread=0.00003 b_spread=0.00001
+CMSFIT02_INFO no_bb Z=1.457 mu=7.672 | no_thr Z=1.479 mu=8.534
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=INFORMATIVE (Z=1.409 mu_hat=8.528; 2dNLL unchanged=-0.660 triplet=0.104)
+CMSFIT02_DONE seconds=75.2

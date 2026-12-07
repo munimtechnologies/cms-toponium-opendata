@@ -1,0 +1,25 @@
+CMSFIT02_START version=0.2.0 cmsfit=0.1.0 mode=data python=3.12.15 numpy=2.5.5 scipy=1.18.1
+CMSFIT_FETCH OK results/cmsskim-tt-p0-v1/skim-tt-p0.json 6669f45e0ccd6aaed9b53356328f26b90f8fb234
+CMSFIT_FETCH OK results/cmsskim-tt-p1-v1/skim-tt-p1.json 25621f784bd3ad217cacfcb364dd13172ada9e04
+CMSFIT_FETCH OK results/cmsskim-tt-p2-v1/skim-tt-p2.json b4f5dc8e6d8b86a9a4eb0f54fb2226cb45473304
+CMSFIT_FETCH OK results/cmsskim-tt-p3-v1/skim-tt-p3.json 91eda0cf1f8967ef370c21a4b1d3a15a90527cb2
+CMSFIT_FETCH OK results/cmsskim-tw-v1/skim-tw-p0.json 45fd72e592324ae7fd5fd7e337af4e212cbce5b2
+CMSFIT_FETCH OK results/cmsskim-dy-v1/skim-dy-p0.json 1ae78fa9e0b349699e079f11d6ad49db91526d7f
+CMSFIT_FETCH OK results/cmsskim-data-g-p0-v1/skim-data_G-p0.json e4e1da3bae47413bb62e4a03f7368671d425a277
+CMSFIT_FETCH OK results/cmsskim-data-g-p1-v1/skim-data_G-p1.json 01f8381df8bbc5edef8ba67e5413bdc98e4bcf79
+CMSFIT_FETCH OK results/cmsskim-data-h-p0-v1/skim-data_H-p0.json 35db7ea35026477d9153f5306ee94ed60feb5715
+CMSFIT_FETCH OK results/cmsskim-data-h-p1-v1/skim-data_H-p1.json 1cca616d7ec45c37c0781c5a42340ffbc10147c5
+CMSFIT02_GATE G1 PASS 
+CMSFIT02_GATE G2 PASS 
+CMSFIT02_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 Z_A=1.357 G4=True
+CMSFIT02_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.299 G4=True
+CMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.784 G4=True
+CMSFIT02_R3 Z_A=1.357 grade=INFORMATIVE
+CMSFIT02_DATA target=singlet mu_hat=8.528 Z=1.409 nll_sb=19.7113 nll_b=20.7036 G4=True 2nll_sb=39.42 lo68=2.5 hi68=14.6 a=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003]
+CMSFIT02_DATA target=triplet mu_hat=35.409 Z=1.371 nll_sb=19.7635 nll_b=20.7036 G4=True 2nll_sb=39.53 lo68=None hi68=None a=[0.9191, 0.8333, 0.8068, 0.8464, 0.8473, 0.8282, 0.8378, 0.8199, 0.8075]
+CMSFIT02_DATA target=unchanged mu_hat=16.831 Z=1.626 nll_sb=19.3815 nll_b=20.7036 G4=True 2nll_sb=38.76 lo68=None hi68=None a=[1.0057, 0.909, 0.8543, 0.8671, 0.8542, 0.8325, 0.8401, 0.8211, 0.8037]
+CMSFIT02_GATE G3p PASS a_sb=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003] a_b=[1.0778, 0.9732, 0.8933, 0.8811, 0.8564, 0.8327, 0.838, 0.8175, 0.795]
+CMSFIT02_GATE G4 PASS sb_spread=0.00003 b_spread=0.00001
+CMSFIT02_INFO no_bb Z=1.457 mu=7.672 | no_thr Z=1.479 mu=8.534
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=INFORMATIVE (Z=1.409 mu_hat=8.528; 2dNLL unchanged=-0.660 triplet=0.104)
+CMSFIT02_DONE seconds=75.2

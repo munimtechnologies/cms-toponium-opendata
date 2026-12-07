@@ -1,0 +1,97 @@
+===== setup-01-pip: pip install -q 'numpy>=1.26,<3' 'scipy>=1.11,<2'
+
+===== run-01-cd: cd /work && python pin_code.py code-pins.json > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; sha256sum pin_code.py code-pins.json >> /out/pin_code.txt; exit $rc
+PIN_CODE OK cmsfit.py c9d6fa27e353571c97cbc53e931d1583d3711e24 32501
+PIN_CODE OK test_cmsfit.py 1fff620af3ba63c06bedea4d095c08e33010d271 12503
+PIN_CODE OK AMENDMENT-CMSTOPO-0.1.1.md b3e6154d8f3d9aa2442163b13a3260b4980e2b99 3560
+
+===== run-02-cd: cd /work && python check_prereg_02.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc
+PREREG_PUBLIC FILE_OK AMENDMENT-CMSTOPO-0.2.md sha256=26dfa1f38ba19891162556e4541b9f38ff29c49b66ca7cb21af5599a366ff6f4
+PREREG_PUBLIC FILE_OK v02/cmsfit02.py sha256=c8a5fad4b09f44cb10494e6c192dbbeafed49f99387ba13d524e9ee1616348df
+PREREG_PUBLIC FILE_OK v02/test_cmsfit02.py sha256=03ddb1116c5a96dd224051ee96c4c9cb8e14e0d53c235180ec63135ab1e5206d
+PREREG_PUBLIC FILE_OK v02/check_prereg_02.py sha256=a596e907cee523d3dabdec50f62c9011449aad4a55fb6fb9f7f64b0bd7bb2a57
+PREREG_PUBLIC OK amendment latest_commit_touching_it=b160811a82977ca47fa88ac42d22922214d104ce 2026-12-05T14:32:36Z
+
+===== run-03-cd: cd /work && python -m py_compile cmsfit.py cmsfit02.py test_cmsfit.py test_cmsfit02.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_cmsfit test_cmsfit02 > /out/tests.txt 2>&1
+Ran 30 tests in 22.193s
+OK
+
+===== run-04-cd: cd /work && sha256sum cmsfit.py test_cmsfit.py cmsfit02.py test_cmsfit02.py check_prereg_02.py AMENDMENT-CMSTOPO-0.2.md AMENDMENT-CMSTOPO-0.1.1.md manifest.json | tee /out/sha256.txt && pip freeze > /
+eb4103a5b146711874e7e44249f7988786b062a74bbbb11aa65052883d760d03  cmsfit.py
+1b577d50279088ed4ceefd3eab4c3cff45023a043a46be533e9412d66910009d  test_cmsfit.py
+af8249092c531f78e28ad658b918b9283dd6a4d01f481ec8a9c154ab36d8294e  cmsfit02.py
+fb528e6c5b727997ffddc92c71f452dcd531ae6df5ab80c7bff4d78c0ec7aaa7  test_cmsfit02.py
+a927320dd326750987d8cc33ed15523fd8c278027260c9d7b28c964a0169581e  check_prereg_02.py
+57f38885b5917b1498b5d6024639898e6e97644cdf28836cb5b106f02baae0eb  AMENDMENT-CMSTOPO-0.2.md
+16b2748921f8124eae9952610f43a1b5a9da88dbfc276ca80909c37113b06576  AMENDMENT-CMSTOPO-0.1.1.md
+d240bd4556e7d8f022a3191a9c0b587a743b14645d347d9b3b4a4288e2474a3c  manifest.json
+
+===== run-05-cd: cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 1800 python cmsfit02.py --mode selftest --no-scan --out-dir /out/selftest > /out/selftest.txt 2>&1; rc=$?; grep -E '^CMSF
+CMSFIT02_START version=0.2.0 cmsfit=0.1.0 mode=selftest python=3.12.15 numpy=2.5.5 scipy=1.18.1
+CMSFIT02_GATE G1 PASS 
+CMSFIT02_GATE G2 PASS 
+CMSFIT02_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 Z_A=0.414 G4=True
+CMSFIT02_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.062 G4=True
+CMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.055 G4=True
+CMSFIT02_R3 Z_A=0.414 grade=UNINFORMATIVE
+CMSFIT02_DATA target=singlet mu_hat=8.838 Z=0.416 nll_sb=0.0004 nll_b=0.0868 G4=True 2nll_sb=0.00 lo68=None hi68=None a=[0.9998, 1.0002, 0.9998, 1.0, 1.0, 1.0001, 1.0, 1.0001, 0.9999]
+CMSFIT02_DATA target=triplet mu_hat=0.000 Z=0.000 nll_sb=0.0868 nll_b=0.0868 G4=True 2nll_sb=0.17 lo68=None hi68=None a=[0.9812, 1.041, 1.0286, 1.0138, 1.005, 1.0016, 1.0004, 1.0001, 0.9996]
+CMSFIT02_DATA target=unchanged mu_hat=0.000 Z=0.000 nll_sb=0.0868 nll_b=0.0868 G4=True 2nll_sb=0.17 lo68=None hi68=None a=[0.9812, 1.041, 1.0286, 1.0138, 1.005, 1.0016, 1.0004, 1.0001, 0.9996]
+CMSFIT02_GATE G3p PASS a_sb=[0.9998, 1.0002, 0.9998, 1.0, 1.0, 1.0001, 1.0, 1.0001, 0.9999] a_b=[0.9812, 1.041, 1.0286, 1.0138, 1.005, 1.0016, 1.0004, 1.0001, 0.9996]
+CMSFIT02_GATE G4 PASS sb_spread=0.00000 b_spread=0.00000
+CMSFIT02_INFO no_bb Z=0.518 mu=8.847 | no_thr Z=0.416 mu=8.838
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=UNINFORMATIVE (Z=0.416 mu_hat=8.838; 2dNLL unchanged=0.173 triplet=0.173)
+CMSFIT02_SELFTEST synthetic templates, never graded; injected mu=8.8
+CMSFIT02_DONE seconds=6.9
+CMSFIT02_GATE G4 PASS sb_spread=0.00000 b_spread=0.00000
+CMSFIT02_INFO no_bb Z=0.518 mu=8.847 | no_thr Z=0.416 mu=8.838
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=UNINFORMATIVE (Z=0.416 mu_hat=8.838; 2dNLL unchanged=0.173 triplet=0.173)
+CMSFIT02_SELFTEST synthetic templates, never graded; injected mu=8.8
+CMSFIT02_DONE seconds=6.9
+
+===== run-06-cd: cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 9000 python cmsfit02.py --mode data --fetch manifest.json --skim-dir /work/skims --out-dir /out > /out/run.txt 2>&1; rc=$
+CMSFIT02_START version=0.2.0 cmsfit=0.1.0 mode=data python=3.12.15 numpy=2.5.5 scipy=1.18.1
+CMSFIT_FETCH OK results/cmsskim-tt-p0-v1/skim-tt-p0.json 6669f45e0ccd6aaed9b53356328f26b90f8fb234
+CMSFIT_FETCH OK results/cmsskim-tt-p1-v1/skim-tt-p1.json 25621f784bd3ad217cacfcb364dd13172ada9e04
+CMSFIT_FETCH OK results/cmsskim-tt-p2-v1/skim-tt-p2.json b4f5dc8e6d8b86a9a4eb0f54fb2226cb45473304
+CMSFIT_FETCH OK results/cmsskim-tt-p3-v1/skim-tt-p3.json 91eda0cf1f8967ef370c21a4b1d3a15a90527cb2
+CMSFIT_FETCH OK results/cmsskim-tw-v1/skim-tw-p0.json 45fd72e592324ae7fd5fd7e337af4e212cbce5b2
+CMSFIT_FETCH OK results/cmsskim-dy-v1/skim-dy-p0.json 1ae78fa9e0b349699e079f11d6ad49db91526d7f
+CMSFIT_FETCH OK results/cmsskim-data-g-p0-v1/skim-data_G-p0.json e4e1da3bae47413bb62e4a03f7368671d425a277
+CMSFIT_FETCH OK results/cmsskim-data-g-p1-v1/skim-data_G-p1.json 01f8381df8bbc5edef8ba67e5413bdc98e4bcf79
+CMSFIT_FETCH OK results/cmsskim-data-h-p0-v1/skim-data_H-p0.json 35db7ea35026477d9153f5306ee94ed60feb5715
+CMSFIT_FETCH OK results/cmsskim-data-h-p1-v1/skim-data_H-p1.json 1cca616d7ec45c37c0781c5a42340ffbc10147c5
+CMSFIT02_GATE G1 PASS 
+CMSFIT02_GATE G2 PASS 
+CMSFIT02_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 Z_A=1.357 G4=True
+CMSFIT02_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.299 G4=True
+CMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.784 G4=True
+CMSFIT02_R3 Z_A=1.357 grade=INFORMATIVE
+CMSFIT02_DATA target=singlet mu_hat=8.528 Z=1.409 nll_sb=19.7113 nll_b=20.7036 G4=True 2nll_sb=39.42 lo68=2.5 hi68=14.6 a=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003]
+CMSFIT02_DATA target=triplet mu_hat=35.409 Z=1.371 nll_sb=19.7635 nll_b=20.7036 G4=True 2nll_sb=39.53 lo68=None hi68=None a=[0.9191, 0.8333, 0.8068, 0.8464, 0.8473, 0.8282, 0.8378, 0.8199, 0.8075]
+CMSFIT02_DATA target=unchanged mu_hat=16.831 Z=1.626 nll_sb=19.3815 nll_b=20.7036 G4=True 2nll_sb=38.76 lo68=None hi68=None a=[1.0057, 0.909, 0.8543, 0.8671, 0.8542, 0.8325, 0.8401, 0.8211, 0.8037]
+CMSFIT02_GATE G3p PASS a_sb=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003] a_b=[1.0778, 0.9732, 0.8933, 0.8811, 0.8564, 0.8327, 0.838, 0.8175, 0.795]
+CMSFIT02_GATE G4 PASS sb_spread=0.00003 b_spread=0.00001
+CMSFIT02_INFO no_bb Z=1.457 mu=7.672 | no_thr Z=1.479 mu=8.534
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=INFORMATIVE (Z=1.409 mu_hat=8.528; 2dNLL unchanged=-0.660 triplet=0.104)
+CMSFIT02_DONE seconds=75.2
+CMSFIT_FETCH OK results/cmsskim-tw-v1/skim-tw-p0.json 45fd72e592324ae7fd5fd7e337af4e212cbce5b2
+CMSFIT_FETCH OK results/cmsskim-dy-v1/skim-dy-p0.json 1ae78fa9e0b349699e079f11d6ad49db91526d7f
+CMSFIT_FETCH OK results/cmsskim-data-g-p0-v1/skim-data_G-p0.json e4e1da3bae47413bb62e4a03f7368671d425a277
+CMSFIT_FETCH OK results/cmsskim-data-g-p1-v1/skim-data_G-p1.json 01f8381df8bbc5edef8ba67e5413bdc98e4bcf79
+CMSFIT_FETCH OK results/cmsskim-data-h-p0-v1/skim-data_H-p0.json 35db7ea35026477d9153f5306ee94ed60feb5715
+CMSFIT_FETCH OK results/cmsskim-data-h-p1-v1/skim-data_H-p1.json 1cca616d7ec45c37c0781c5a42340ffbc10147c5
+CMSFIT02_GATE G1 PASS 
+CMSFIT02_GATE G2 PASS 
+CMSFIT02_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 Z_A=1.357 G4=True
+CMSFIT02_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.299 G4=True
+CMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.784 G4=True
+CMSFIT02_R3 Z_A=1.357 grade=INFORMATIVE
+CMSFIT02_DATA target=singlet mu_hat=8.528 Z=1.409 nll_sb=19.7113 nll_b=20.7036 G4=True 2nll_sb=39.42 lo68=2.5 hi68=14.6 a=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003]
+CMSFIT02_DATA target=triplet mu_hat=35.409 Z=1.371 nll_sb=19.7635 nll_b=20.7036 G4=True 2nll_sb=39.53 lo68=None hi68=None a=[0.9191, 0.8333, 0.8068, 0.8464, 0.8473, 0.8282, 0.8378, 0.8199, 0.8075]
+CMSFIT02_DATA target=unchanged mu_hat=16.831 Z=1.626 nll_sb=19.3815 nll_b=20.7036 G4=True 2nll_sb=38.76 lo68=None hi68=None a=[1.0057, 0.909, 0.8543, 0.8671, 0.8542, 0.8325, 0.8401, 0.8211, 0.8037]
+CMSFIT02_GATE G3p PASS a_sb=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003] a_b=[1.0778, 0.9732, 0.8933, 0.8811, 0.8564, 0.8327, 0.838, 0.8175, 0.795]
+CMSFIT02_GATE G4 PASS sb_spread=0.00003 b_spread=0.00001
+CMSFIT02_INFO no_bb Z=1.457 mu=7.672 | no_thr Z=1.479 mu=8.534
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=INFORMATIVE (Z=1.409 mu_hat=8.528; 2dNLL unchanged=-0.660 triplet=0.104)
+CMSFIT02_DONE seconds=75.2

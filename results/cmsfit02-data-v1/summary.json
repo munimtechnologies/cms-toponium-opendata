@@ -1,0 +1,92 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "cmsfit02-data-v1",
+ "id": "7c727f54ec62",
+ "field": "science",
+ "run": "20261205T141715Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-05T19:38:33.869455+00:00",
+ "finished_at": "2026-12-05T20:05:09.610876+00:00",
+ "duration_seconds": 1595,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 180.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q 'numpy>=1.26,<3' 'scipy>=1.11,<2'",
+   "exit": 0,
+   "seconds": 9
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_code.py code-pins.json > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; sha256sum pin_code.py code-pins.json >> /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python check_prereg_02.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m py_compile cmsfit.py cmsfit02.py test_cmsfit.py test_cmsfit02.py && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest -v test_cmsfit test_cmsfit02 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|Error' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 23
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum cmsfit.py test_cmsfit.py cmsfit02.py test_cmsfit02.py check_prereg_02.py AMENDMENT-CMSTOPO-0.2.md AMENDMENT-CMSTOPO-0.1.1.md manifest.json | tee /out/sha256.txt && pip freeze > /out/versions.txt",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 1800 python cmsfit02.py --mode selftest --no-scan --out-dir /out/selftest > /out/selftest.txt 2>&1; rc=$?; grep -E '^CMSFIT02_' /out/selftest.txt | cut -c1-400; tail -n 5 /out/selftest.txt; exit $rc",
+   "exit": 0,
+   "seconds": 8
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 timeout 9000 python cmsfit02.py --mode data --fetch manifest.json --skim-dir /work/skims --out-dir /out > /out/run.txt 2>&1; rc=$?; grep -E '^CMSFIT02_|^CMSFIT_FETCH' /out/run.txt | cut -c1-600; tail -n 20 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 76
+  }
+ ],
+ "out_files": [
+  "cmsfit02-data.json",
+  "cmsfit02-data.txt",
+  "pin_code.txt",
+  "prereg.txt",
+  "run.txt",
+  "selftest/cmsfit02-selftest.json",
+  "selftest/cmsfit02-selftest.txt",
+  "selftest.txt",
+  "sha256.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 11,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-06-cd stdout] MOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.299 G4=True\nCMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.784 G4=True\nCMSFIT02_R3 Z_A=1.357 grade=INFORMATIVE\nCMSFIT02_DATA target=singlet mu_hat=8.528 Z=1.409 nll_sb=19.7113 nll_b=20.7036 G4=True 2nll_sb=39.42 lo68=2.5 hi68=14.6 a=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003]\nCMSFIT02_DATA target=triplet mu_hat=35.409 Z=1.371 nll_sb=19.7635 nll_b=20.7036 G4=True 2nll_sb=39.53 lo68=None hi68=None a=[0.9191, 0.8333, 0.8068, 0.8464, 0.8473, 0.8282, 0.8378, 0.8199, 0.8075]\nCMSFIT02_DATA target=unchanged mu_hat=16.831 Z=1.626 nll_sb=19.3815 nll_b=20.7036 G4=True 2nll_sb=38.76 lo68=None hi68=None a=[1.0057, 0.909, 0.8543, 0.8671, 0.8542, 0.8325, 0.8401, 0.8211, 0.8037]\nCMSFIT02_GATE G3p PASS a_sb=[1.043, 0.9419, 0.8745, 0.8749, 0.856, 0.8333, 0.8398, 0.8202, 0.8003] a_b=[1.0778, 0.9732, 0.8933, 0.8811, 0.8564, 0.8327, 0.838, 0.8175, 0.795]\nCMSFIT02_GATE G4 PASS sb_spread=0.00003 b_spread=0.00001\nCMSFIT02_INFO no_bb Z=1.457 mu=7.672 | no_thr Z=1.479 mu=8.534\nCMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=INFORMATIVE (Z=1.409 mu_hat=8.528; 2dNLL unchanged=-0.660 triplet=0.104)\nCMSFIT02_DONE seconds=75.2\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261205T141715Z-science\\cms02)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-cmsfit02-data, kept for later jobs)"
+ },
+ "note": ""
+}

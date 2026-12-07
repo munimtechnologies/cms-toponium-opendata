@@ -1,0 +1,16 @@
+CMSFIT02_START version=0.2.0 cmsfit=0.1.0 mode=selftest python=3.12.15 numpy=2.5.5 scipy=1.18.1
+CMSFIT02_GATE G1 PASS 
+CMSFIT02_GATE G2 PASS 
+CMSFIT02_ASIMOV target=singlet mu_true=8.8 mu_hat=8.800 Z_A=0.414 G4=True
+CMSFIT02_ASIMOV target=triplet mu_true=8.8 mu_hat=8.800 Z_A=0.062 G4=True
+CMSFIT02_ASIMOV target=unchanged mu_true=8.8 mu_hat=8.800 Z_A=0.055 G4=True
+CMSFIT02_R3 Z_A=0.414 grade=UNINFORMATIVE
+CMSFIT02_DATA target=singlet mu_hat=8.838 Z=0.416 nll_sb=0.0004 nll_b=0.0868 G4=True 2nll_sb=0.00 lo68=None hi68=None a=[0.9998, 1.0002, 0.9998, 1.0, 1.0, 1.0001, 1.0, 1.0001, 0.9999]
+CMSFIT02_DATA target=triplet mu_hat=0.000 Z=0.000 nll_sb=0.0868 nll_b=0.0868 G4=True 2nll_sb=0.17 lo68=None hi68=None a=[0.9812, 1.041, 1.0286, 1.0138, 1.005, 1.0016, 1.0004, 1.0001, 0.9996]
+CMSFIT02_DATA target=unchanged mu_hat=0.000 Z=0.000 nll_sb=0.0868 nll_b=0.0868 G4=True 2nll_sb=0.17 lo68=None hi68=None a=[0.9812, 1.041, 1.0286, 1.0138, 1.005, 1.0016, 1.0004, 1.0001, 0.9996]
+CMSFIT02_GATE G3p PASS a_sb=[0.9998, 1.0002, 0.9998, 1.0, 1.0, 1.0001, 1.0, 1.0001, 0.9999] a_b=[0.9812, 1.041, 1.0286, 1.0138, 1.005, 1.0016, 1.0004, 1.0001, 0.9996]
+CMSFIT02_GATE G4 PASS sb_spread=0.00000 b_spread=0.00000
+CMSFIT02_INFO no_bb Z=0.518 mu=8.847 | no_thr Z=0.416 mu=8.838
+CMSFIT02_GRADES R1=GONE R2=UNRESOLVED R3=UNINFORMATIVE (Z=0.416 mu_hat=8.838; 2dNLL unchanged=0.173 triplet=0.173)
+CMSFIT02_SELFTEST synthetic templates, never graded; injected mu=8.8
+CMSFIT02_DONE seconds=6.9
